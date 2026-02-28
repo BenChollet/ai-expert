@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Path</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --accent: #7c6af7;
+    --accent2: #f7a26a;
+    --accent3: #6af7c8;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    margin-bottom: 80px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 19px;
+    font-style: italic;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Level sections */
+  .level {
+    margin-bottom: 64px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .level:nth-child(1) { animation-delay: 0.1s; }
+  .level:nth-child(2) { animation-delay: 0.2s; }
+  .level:nth-child(3) { animation-delay: 0.3s; }
+  .level:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .level-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .level-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .beginner .level-badge { background: rgba(106,247,200,0.12); color: var(--accent3); border: 1px solid rgba(106,247,200,0.2); }
+  .intermediate .level-badge { background: rgba(124,106,247,0.12); color: var(--accent); border: 1px solid rgba(124,106,247,0.2); }
+  .advanced .level-badge { background: rgba(247,162,106,0.12); color: var(--accent2); border: 1px solid rgba(247,162,106,0.2); }
+  .expert .level-badge { background: rgba(247,106,106,0.12); color: #f76a6a; border: 1px solid rgba(247,106,106,0.2); }
+
+  .level-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .level-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Cards grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .beginner .card::before { background: var(--accent3); }
+  .intermediate .card::before { background: var(--accent); }
+  .advanced .card::before { background: var(--accent2); }
+  .expert .card::before { background: #f76a6a; }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .card:hover::before { opacity: 1; }
+  .beginner .card:hover { border-color: rgba(106,247,200,0.3); }
+  .intermediate .card:hover { border-color: rgba(124,106,247,0.3); }
+  .advanced .card:hover { border-color: rgba(247,162,106,0.3); }
+  .expert .card:hover { border-color: rgba(247,106,106,0.3); }
+
+  .card-type {
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .card a {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  .card a:hover { opacity: 1; }
+  .beginner .card a:hover { color: var(--accent3); }
+  .intermediate .card a:hover { color: var(--accent); }
+  .advanced .card a:hover { color: var(--accent2); }
+  .expert .card a:hover { color: #f76a6a; }
+
+  /* Topics bar */
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    color: var(--muted);
+  }
+
+  footer {
+    text-align: center;
+    padding-top: 60px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="eyebrow">Curated Learning Path</span>
+    <h1>From Zero to AI Expert</h1>
+    <p class="subtitle">The essential resources to understand AI, LLMs, and Agents — at every level.</p>
+  </header>
+
+  <!-- BEGINNER -->
+  <section class="level beginner">
+    <div class="level-header">
+      <span class="level-badge">Beginner</span>
+      <span class="level-title">Foundations</span>
+      <div class="level-line"></div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-type">📹 Video Course</div>
+        <div class="card-title">3Blue1Brown — Neural Networks</div>
+        <div class="card-desc">Stunning visual explanations of how neural networks learn. No math required to start. The best first step.</div>
+        <div class="topics"><span class="tag">Neural Nets</span><span class="tag">Visual</span></div>
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank">Watch →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">🌐 Interactive</div>
+        <div class="card-title">Fast.ai — Practical Deep Learning</div>
+        <div class="card-desc">Learn by doing. Code-first approach to deep learning. Free, world-class, and battle-tested.</div>
+        <div class="topics"><span class="tag">Deep Learning</span><span class="tag">Python</span></div>
+        <a href="https://course.fast.ai" target="_blank">Explore →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📄 Article</div>
+        <div class="card-title">What is ChatGPT doing? — Stephen Wolfram</div>
+        <div class="card-desc">Beautifully detailed yet accessible explanation of how LLMs work under the hood. A must-read.</div>
+        <div class="topics"><span class="tag">LLMs</span><span class="tag">Intuition</span></div>
+        <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📹 Video</div>
+        <div class="card-title">Andrej Karpathy — Intro to LLMs</div>
+        <div class="card-desc">A 1-hour deep dive into how LLMs function, by one of the architects of modern AI. Clear and captivating.</div>
+        <div class="topics"><span class="tag">LLMs</span><span class="tag">Fundamentals</span></div>
+        <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Watch →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">🎮 Interactive</div>
+        <div class="card-title">Teachable Machine — Google</div>
+        <div class="card-desc">Train your own AI in a browser with zero code. A hands-on way to grasp what machine learning means.</div>
+        <div class="topics"><span class="tag">No-Code</span><span class="tag">Hands-On</span></div>
+        <a href="https://teachablemachine.withgoogle.com" target="_blank">Try →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERMEDIATE -->
+  <section class="level intermediate">
+    <div class="level-header">
+      <span class="level-badge">Intermediate</span>
+      <span class="level-title">Going Deeper</span>
+      <div class="level-line"></div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-type">📹 Video Series</div>
+        <div class="card-title">Andrej Karpathy — "Neural Networks: Zero to Hero"</div>
+        <div class="card-desc">Build GPT from scratch in Python. This series is legendary. Understand backprop, tokenization, attention — all from first principles.</div>
+        <div class="topics"><span class="tag">GPT</span><span class="tag">From Scratch</span><span class="tag">Python</span></div>
+        <a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ" target="_blank">Watch →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📖 Paper</div>
+        <div class="card-title">"Attention Is All You Need" (2017)</div>
+        <div class="card-desc">The Transformer paper that changed everything. Read it once you understand basic neural nets — it's surprisingly readable.</div>
+        <div class="topics"><span class="tag">Transformers</span><span class="tag">Attention</span></div>
+        <a href="https://arxiv.org/abs/1706.03762" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📹 Video</div>
+        <div class="card-title">Illustrated Transformer — Jay Alammar</div>
+        <div class="card-desc">The most beloved visual guide to transformers. Pairs perfectly with the original paper. A classic in the field.</div>
+        <div class="topics"><span class="tag">Transformers</span><span class="tag">Visual</span></div>
+        <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">🎓 Course</div>
+        <div class="card-title">DeepLearning.AI — Short Courses</div>
+        <div class="card-desc">1–2 hour courses on prompt engineering, RAG, agents, and LLM ops. Built with OpenAI, LangChain, and more. Free to audit.</div>
+        <div class="topics"><span class="tag">Prompting</span><span class="tag">RAG</span><span class="tag">Agents</span></div>
+        <a href="https://www.deeplearning.ai/short-courses/" target="_blank">Browse →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📚 Book (Free)</div>
+        <div class="card-title">Dive into Deep Learning (d2l.ai)</div>
+        <div class="card-desc">A full university-grade textbook with interactive notebooks. Covers everything from linear algebra to modern transformers.</div>
+        <div class="topics"><span class="tag">Theory</span><span class="tag">Practice</span></div>
+        <a href="https://d2l.ai" target="_blank">Read →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ADVANCED -->
+  <section class="level advanced">
+    <div class="level-header">
+      <span class="level-badge">Advanced</span>
+      <span class="level-title">LLMs & Agents in Depth</span>
+      <div class="level-line"></div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-type">📹 Lecture Series</div>
+        <div class="card-title">Stanford CS324 — Large Language Models</div>
+        <div class="card-desc">Full Stanford course covering training, alignment, capabilities, and risks of LLMs. Lecture notes freely available.</div>
+        <div class="topics"><span class="tag">LLMs</span><span class="tag">Alignment</span><span class="tag">Scaling</span></div>
+        <a href="https://stanford-cs324.github.io/winter2022/" target="_blank">Explore →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📖 Paper</div>
+        <div class="card-title">ReAct: Reasoning + Acting in LLMs</div>
+        <div class="card-desc">The foundational paper behind modern AI agents. Introduces the think-act-observe loop that powers tools like LangChain.</div>
+        <div class="topics"><span class="tag">Agents</span><span class="tag">Tool Use</span></div>
+        <a href="https://arxiv.org/abs/2210.03629" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📖 Blog Series</div>
+        <div class="card-title">Lilian Weng — Agents, RAG, Prompting</div>
+        <div class="card-desc">OpenAI researcher's blog posts are the gold standard for technical depth. Her "LLM Agents" post is a must-read.</div>
+        <div class="topics"><span class="tag">Agents</span><span class="tag">Deep Dives</span></div>
+        <a href="https://lilianweng.github.io" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">🛠️ Framework</div>
+        <div class="card-title">LangChain / LangGraph Docs</div>
+        <div class="card-desc">Build agents hands-on. LangGraph especially teaches you how to think about stateful, multi-step agent workflows.</div>
+        <div class="topics"><span class="tag">Agents</span><span class="tag">Coding</span></div>
+        <a href="https://python.langchain.com/docs/introduction/" target="_blank">Explore →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📹 Video</div>
+        <div class="card-title">Andrej Karpathy — State of GPT (2023)</div>
+        <div class="card-desc">A talk covering the full pipeline of training GPT: pretraining, SFT, RLHF. Essential for understanding how ChatGPT-like models are built.</div>
+        <div class="topics"><span class="tag">Training</span><span class="tag">RLHF</span></div>
+        <a href="https://www.youtube.com/watch?v=bZQun8Y4L2A" target="_blank">Watch →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📖 Paper</div>
+        <div class="card-title">Anthropic — Constitutional AI</div>
+        <div class="card-desc">How Anthropic trains Claude to be helpful and harmless using AI feedback instead of purely human labelers. Seminal alignment work.</div>
+        <div class="topics"><span class="tag">Alignment</span><span class="tag">RLHF</span></div>
+        <a href="https://arxiv.org/abs/2212.08073" target="_blank">Read →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERT -->
+  <section class="level expert">
+    <div class="level-header">
+      <span class="level-badge">Expert</span>
+      <span class="level-title">Research Frontier</span>
+      <div class="level-line"></div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-type">📖 Paper</div>
+        <div class="card-title">Scaling Laws for Neural Language Models</div>
+        <div class="card-desc">Kaplan et al. (2020). The paper that gave the field a map: how performance scales with compute, data, and parameters.</div>
+        <div class="topics"><span class="tag">Scaling</span><span class="tag">Research</span></div>
+        <a href="https://arxiv.org/abs/2001.08361" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📰 Newsletter</div>
+        <div class="card-title">The Batch — DeepLearning.AI</div>
+        <div class="card-desc">Weekly digest of AI research breakthroughs curated by Andrew Ng. Stay on the bleeding edge without reading 50 papers.</div>
+        <div class="topics"><span class="tag">Research</span><span class="tag">Weekly</span></div>
+        <a href="https://www.deeplearning.ai/the-batch/" target="_blank">Subscribe →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">🔬 Lab Blogs</div>
+        <div class="card-title">Anthropic / OpenAI / DeepMind Research</div>
+        <div class="card-desc">Read primary research directly from the labs building frontier models. Interpretability, agent evals, safety — the cutting edge lives here.</div>
+        <div class="topics"><span class="tag">Frontier AI</span><span class="tag">Safety</span></div>
+        <a href="https://www.anthropic.com/research" target="_blank">Explore →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">📖 Book</div>
+        <div class="card-title">The Little Book of Deep Learning — François Fleuret</div>
+        <div class="card-desc">Dense, rigorous, mathematically precise. Covers modern DL in ~200 pages with no fluff. For those who want the full picture.</div>
+        <div class="topics"><span class="tag">Math</span><span class="tag">Rigorous</span></div>
+        <a href="https://fleuret.org/francois/lbdl.html" target="_blank">Read →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-type">🗂️ Paper Tracker</div>
+        <div class="card-title">Hugging Face Papers / ArXiv Sanity</div>
+        <div class="card-desc">Follow the daily stream of AI papers. Hugging Face Papers surfaces community favorites; ArXiv Sanity filters by citations.</div>
+        <div class="topics"><span class="tag">Papers</span><span class="tag">Daily</span></div>
+        <a href="https://huggingface.co/papers" target="_blank">Explore →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>The field moves fast — prioritize understanding over memorization, and build things as you learn.</p>
+  </footer>
+
+</div>
+</body>
+</html>
