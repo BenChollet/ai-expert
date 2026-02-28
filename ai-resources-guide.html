@@ -247,6 +247,40 @@
     font-size: 14px;
     font-style: italic;
   }
+
+  /* Tab filter bar */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .tab {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+  .tab.active { background: rgba(255,255,255,0.06); color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .tab.beginner-tab.active     { background: rgba(106,247,200,0.12); color: #6af7c8; border-color: rgba(106,247,200,0.3); }
+  .tab.intermediate-tab.active { background: rgba(124,106,247,0.12); color: #7c6af7; border-color: rgba(124,106,247,0.3); }
+  .tab.advanced-tab.active     { background: rgba(247,162,106,0.12); color: #f7a26a; border-color: rgba(247,162,106,0.3); }
+  .tab.expert-tab.active       { background: rgba(247,106,106,0.12); color: #f76a6a; border-color: rgba(247,106,106,0.3); }
+
+  .level.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -257,6 +291,14 @@
     <h1>From Zero to AI Expert</h1>
     <p class="subtitle">The essential resources to understand AI, LLMs, and Agents — at every level.</p>
   </header>
+
+  <div class="tab-bar">
+    <button class="tab active" data-filter="all">All</button>
+    <button class="tab beginner-tab" data-filter="beginner">Beginner</button>
+    <button class="tab intermediate-tab" data-filter="intermediate">Intermediate</button>
+    <button class="tab advanced-tab" data-filter="advanced">Advanced</button>
+    <button class="tab expert-tab" data-filter="expert">Expert</button>
+  </div>
 
   <!-- BEGINNER -->
   <section class="level beginner">
@@ -479,5 +521,25 @@
   </footer>
 
 </div>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.level');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.dataset.filter;
+      sections.forEach(section => {
+        if (filter === 'all' || section.classList.contains(filter)) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
 </body>
 </html>
